@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Name in the Cave, Quest Document · Andrea D’Angelo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a desk with one document on it. The quest document reads as a document;
+   the cutscenes are set as real screenplay pages (Courier 12, standard indents). */
+:root {
+  --desk: #eef2f0; --paper: #fdfcfb; --ink: #1f1d22; --muted: #6a6470; --rule: #d9d5dc;
+  --accent: #3d6d67; --soft: #dce9e5;
+  --page-shadow: 0 1px 2px rgba(30,20,35,.08), 0 8px 24px rgba(30,20,35,.08);
+  --script: "Courier Prime", "TeX Gyre Cursor", "Courier New", Courier, monospace;
+  --body: "Jost", Futura, "Century Gothic", Arial, sans-serif; --mono: "Jost", Futura, "Century Gothic", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --desk: #17151a; --paper: #f6f3ef; --ink: #1f1d22; --muted: #5f5966; --rule: #d9d5dc; --accent: #3d6d67; --soft: #dce9e5; --page-shadow: 0 8px 30px rgba(0,0,0,.5); color-scheme: dark; } }
+:root[data-theme="dark"] { --desk: #17151a; --paper: #f6f3ef; --ink: #1f1d22; --muted: #5f5966; --rule: #d9d5dc; --accent: #3d6d67; --soft: #dce9e5; --page-shadow: 0 8px 30px rgba(0,0,0,.5); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--desk); color: var(--ink); font: 400 1rem/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bar { max-width: 50rem; margin: 0 auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center;
+  padding-block: 1rem; font: 500 .78rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.bar a { text-decoration: none; color: var(--muted); }
+.bar a:hover { color: var(--accent); }
+.bar .dl { color: var(--accent); border: 1px solid var(--accent); padding: .45rem .7rem; }
+.listen { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 4; max-width: 50rem; margin: 0 auto 1.2rem; background: var(--desk); padding-block: .6rem; }
+.listen-in { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; background: var(--paper); box-shadow: var(--page-shadow); padding: .6rem .8rem; color: #1f1d22; }
+.listen-in span { font: 500 .72rem/1.35 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #3d6d67; }
+.listen-in audio { flex: 1 1 16rem; min-width: 0; height: 2.2rem; }
+.listen-in small { flex-basis: 100%; font: 400 .78rem/1.4 var(--mono); color: #6a6470; }
+.page { max-width: 50rem; margin: 0 auto 1.6rem; background: var(--paper); color: #1f1d22; box-shadow: var(--page-shadow); padding: clamp(1.4rem, 6vw, 4.5rem) clamp(1.1rem, 7vw, 5.5rem); }
+.doc-k { font: 500 .72rem/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #3d6d67; margin: 0 0 .5rem; }
+h1 { font: 600 clamp(1.7rem, 5vw, 2.3rem)/1.1 var(--body); margin: 0 0 .3rem; }
+.sub { color: #6a6470; margin: 0 0 1.6rem; font-style: italic; }
+h2 { font: 600 .82rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #3d6d67; margin: 1.8rem 0 .6rem; border-bottom: 1px solid #d9d5dc; padding-bottom: .35rem; }
+.kv { display: grid; grid-template-columns: 11rem minmax(0,1fr); gap: 0; font-size: .95rem; }
+.kv > * { padding: .35rem 0; border-bottom: 1px solid #ece8ee; }
+.kv dt { font-weight: 600; }
+.kv dd { margin: 0; }
+@media (max-width: 520px) { .kv { grid-template-columns: 1fr; } .kv dt { border-bottom: 0; padding-bottom: 0; } }
+.phase { font: 600 1rem/1.3 var(--body); margin: 1.4rem 0 .3rem; }
+.reg { font-size: .9rem; color: #6a6470; font-style: italic; }
+ul { padding-left: 1.2rem; } li { margin-bottom: .35rem; } li::marker { color: #3d6d67; }
+/* screenplay: 12pt Courier, standard indents relative to a 6in text block */
+.screenplay { font: 400 12pt/1.25 var(--script); margin: 1.4rem 0; padding: 1.4rem 0; border-block: 1px dashed #d9d5dc; }
+.screenplay p { margin: 0; }
+.screenplay .slug { font-weight: 700; text-transform: uppercase; margin-bottom: 1em; }
+.screenplay .act { margin: 0 0 1em; max-width: 100%; }
+.screenplay .sfx { font-weight: 700; margin: 1em 0; }
+.screenplay .who { margin: 0 0 0 37%; text-transform: uppercase; }
+.screenplay .par { margin: 0 0 0 29%; max-width: 40%; }
+.screenplay .ln { margin: 0 17% 0 17%; }
+.screenplay .ln + .who, .screenplay .ln + .act, .screenplay .ln + .sfx { margin-top: 1em; }
+.screenplay .ln + .par { margin-top: 0; }
+.screenplay .act + .who, .screenplay .sfx + .who, .screenplay .slug + .who { margin-top: 0; }
+.screenplay .hl { background: #dce9e5; }
+@media (max-width: 600px) {
+  .screenplay { font-size: 10.5pt; }
+  .screenplay .who { margin-left: 22%; }
+  .screenplay .par { margin-left: 14%; max-width: none; }
+  .screenplay .ln { margin: 0 4% 0 8%; }
+}
+.notes { background: #dce9e5; padding: 1rem 1.1rem; margin-top: 1.6rem; font-size: .95rem; }
+.era { font: 600 .82rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #6a6470; text-align: center; margin: 2.4rem 0 .2rem; }
+.notes b { font: 600 .72rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #3d6d67; display: block; margin-bottom: .3rem; }
+@media print {
+  @page { size: A4; margin: 18mm 20mm; }
+  body { background: #fff; padding: 0; }
+  .bar, .listen { display: none; }
+  .page { box-shadow: none; padding: 0; max-width: none; margin: 0; }
+  .screenplay { break-inside: auto; }
+  .who { break-after: avoid; } .par { break-after: avoid; }
+}
+.listen.inline { position: static; max-width: none; margin: .7rem 0 1.2rem; padding: 0; background: none; }
+.listen.inline .listen-in { box-shadow: none; border: 1px solid #ddd6cc; background: #f7f4ef; }
+</style>
+</head>
+<body>
+<div class="bar"><a href="samples.html">← Andrea D’Angelo · Writing samples</a></div>
+<article class="page">
+  <p class="doc-k">A Western Drama · Quest document</p>
+  <h1>EP_MIS05 + GS_MIS09 · A Name in the Cave</h1>
+  <p class="sub">Wade’s first bounty and its payoff fifteen years later: four cutscenes and two audio duels.</p>
+  <h2>1 · Overview</h2>
+  <dl class="kv">
+    <dt>Missions</dt><dd>EP_MIS05 (Chapter 1, What changes you) · GS_MIS09 (Chapter 3, Giustizia!)</dd>
+    <dt>Sequence title</dt><dd>A Name in the Cave. Not the title of a single quest: a story thread that runs across two chapters</dd>
+    <dt>Type</dt><dd>Main story. Finale of Chapter 1 (Wade’s first bounty) and finale of Chapter 3 (the payoff)</dd>
+    <dt>Location / trigger</dt><dd>MAP_CAVE, after the shootout inside the cave · MAP_SPRING, after Giustizia escapes from the bank</dd>
+    <dt>NPCs involved</dt><dd>DRAKE (mentor) · CROUCH (bounty, Chapter 1) · GIUSTIZIA, real name John Crouch (antagonist, Chapter 3)</dd>
+    <dt>Access requirements</dt><dd>Completion of the cave shootout (Chapter 1) · completion of the bank shootout in Fairspring (Chapter 3)</dd>
+  </dl>
+  <h2>2 · Quest goals</h2>
+  <p><b>1.</b> Chapter 1: win the duel against Crouch. Wade’s first bounty.</p>
+  <p><b>2.</b> Chapter 3: win the duel against Giustizia without killing him: disarm him and shoot his legs.</p>
+  <h2>3 · Narrative context</h2>
+  <p><b>Synopsis.</b> Wade is fourteen. Drake Farr, the bounty hunter who raised him, takes him on his first real hunt: Lowell Crouch, an outlaw hiding in a cave above Eaglepath. Before the duel, Crouch shouts a name, and someone rides away. Fifteen years later, Wade and Drake are hunting Giustizia, a bank robber and one of the Four of the Prophecy. Drake wants him alive. Giustizia wants Drake dead: he believes Drake killed his father.</p>
+  <h2>4 · Gameplay and flow</h2>
+  <p class="era">Chapter 1 · Wade is fourteen</p>
+  <div class="listen inline"><div class="listen-in"><span>Listen · Chapter 1, from the game · 3:55</span>
+  <audio controls preload="none" src="audio/awd-crouch-cave.mp3"></audio>
+  <small>Phases 1 to 3, duel included. Best with headphones: the direction relies on spatial cues.</small></div></div>
+  <p class="phase">Phase 1 · Cutscene EP_MIS05_SSC08</p>
+  <p><b>Context.</b> Wade and Drake have fought their way through Crouch’s gang inside the cave. At the back there is a light: that is where Crouch is waiting.</p>
+  <p class="reg">Script register: rough and mocking. Outlaws taunt to buy time; Wade answers in as few words as possible, first as a boy who wants to sound like Drake, then as a man who no longer needs to.</p>
+<div class="screenplay">
+<p class="slug">INDOOR – MAP_CAVE</p>
+<p class="act">Crouch sits on a wooden crate. Somewhere in the dark, water drips.</p>
+<p class="who">CROUCH</p>
+<p class="ln">You do everything to escape from those star-spangled assholes, you succeed, and then you smell the stench of the biggest son of a bitch in the West…</p>
+<p class="sfx">SFX_clothes, SFX_woodbox</p>
+<p class="act">Crouch gets up, pushes the crate aside and turns toward us.</p>
+<p class="who">CROUCH</p>
+<p class="ln">Drake Farr! How did you find me?</p>
+<p class="who">DRAKE</p>
+<p class="ln">Barrell. He came to visit us.</p>
+<p class="who">CROUCH</p>
+<p class="ln">His fucking Eaglepath whores… Damn fool…</p>
+<p class="who">DRAKE</p>
+<p class="ln">You’re just the most capable asshole.</p>
+<p class="who">CROUCH</p>
+<p class="par">(spits)</p>
+<p class="ln">…So, the bridge didn’t work…</p>
+<p class="who">DRAKE</p>
+<p class="ln">Damn bastard… There’s another route.</p>
+<p class="who">CROUCH</p>
+<p class="par">(laughing)</p>
+<p class="ln">It seems you still have much to learn, Farr! I always have another route!</p>
+<p class="who">DRAKE</p>
+<p class="ln">But this time we’ll be the only ones to use it, Crouch.</p>
+<p class="who">CROUCH</p>
+<p class="par">(spits)</p>
+<p class="ln">Look, the boy joined us for the occasion too! Was Barrell getting it on with one of his moms? Or is he just a good shot?</p>
+<p class="who">WADE</p>
+<p class="ln">You may find out.</p>
+<p class="who">CROUCH</p>
+<p class="par">(mocking)</p>
+<p class="ln">Well, well, you already talk like him!</p>
+<p class="who">DRAKE</p>
+<p class="ln">That’s enough, Crouch. It’s over.</p>
+<p class="who">CROUCH</p>
+<p class="ln">So, who pulls the trigger? The boy?</p>
+<p class="who">DRAKE</p>
+<p class="ln">Ready, Wade?</p>
+<p class="who">WADE</p>
+<p class="ln">Yeah.</p>
+<p class="who">CROUCH</p>
+<p class="par">(angry, then shouting to warn John)</p>
+<p class="ln">You’re a real bastard, Farr. <span class="hl">John! Get out of here!</span></p>
+<p class="sfx">SFX_horsesrun (far)</p>
+<p class="act">In the distance, someone rides away. The sound echoes through the cave.</p>
+<p class="who">CROUCH</p>
+<p class="par">(spits)</p>
+<p class="ln">I just have two wooden boxes left to fill before leaving.</p>
+</div>
+  <p class="phase">Phase 2 · The first duel (gameplay EP_MIS05_INGAME_7)</p>
+  <ul>
+    <li><b>Mechanic.</b> The second duel of the game, and the first against a real man. Same structure as the tutorial: jingle, heartbeat timer, cue sequences to memorise, bell, input window. Three sequences of four or five sounds.</li>
+    <li><b>Gameplay, audio and narrative.</b> The concentration cues are drums, native instruments and the roar of flames: the sounds of the nightmare Wade carries with him (“That dream… The man covered in flames…”, he tells Drake on the way to the cave). To win a duel, Wade has to focus and push those ghosts back. The cues were chosen so that gameplay and story say the same thing.</li>
+    <li><b>[SFX_hurt_Crouch]</b> Bullets hitting Crouch. <b>[Crouch, death]</b> Wounded, he says “John…” one last time before dying.</li>
+    <li><b>[SFX_playerdeath]</b> Wade’s death cry, if the player fails.</li>
+  </ul>
+  <p class="phase">Phase 3 · Cutscene EP_MIS05_SSC09</p>
+<div class="screenplay">
+<p class="slug">INDOOR – MAP_CAVE</p>
+<p class="sfx">SFX_gunOff_player</p>
+<p class="act">Wade holsters his revolver.</p>
+<p class="who">WADE</p>
+<p class="par">(still without believing it)</p>
+<p class="ln">I did it…</p>
+<p class="who">DRAKE</p>
+<p class="ln">You did well.</p>
+<p class="who">WADE</p>
+<p class="ln">Before his death, Crouch shouted a name…</p>
+<p class="who">DRAKE</p>
+<p class="ln">Yes… Maybe we lost one. But it means he wasn’t lying about the other way out.</p>
+<p class="who">WADE</p>
+<p class="ln">So, we ain’t going to pursue him?</p>
+<p class="who">DRAKE</p>
+<p class="ln">He’ll be far away, but don’t worry. Without their leader these worms ain’t nothing… And their leader is a corpse now.</p>
+<p class="par">(beat)</p>
+<p class="ln">Come on, let’s take him to Eaglepath. There are 500 dollars waiting for us.</p>
+</div>
+  <p class="era">Chapter 3 · Fifteen years later</p>
+  <div class="listen inline"><div class="listen-in"><span>Listen · Chapter 3, from the game · 3:44</span>
+  <audio controls preload="none" src="audio/awd-giustizia-fairspring.mp3"></audio>
+  <small>Phases 4 to 6, duel included.</small></div></div>
+  <p class="phase">Phase 4 · Cutscene GS_MIS09_SSC03</p>
+  <p><b>Context.</b> Giustizia’s gang has just been wiped out in the streets of Fairspring. Before the shootout, Drake shouted one order to Wade: “Don’t kill Giustizia!” Now Fairspring is deserted, the wind is blowing, and Drake has not come back yet.</p>
+<div class="screenplay">
+<p class="slug">OUTDOOR – MAP_SPRING</p>
+<p class="act">Giustizia stands alone among the bodies of his men.</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(angry)</p>
+<p class="ln">Give me Drake Farr!</p>
+<p class="who">WADE</p>
+<p class="ln">Why him?</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(growing anger)</p>
+<p class="ln">He killed my father!</p>
+<p class="who">WADE</p>
+<p class="ln">He’s killed many men…</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(stressing the name, very angry)</p>
+<p class="ln">Ah, but you must remember the name Lowell Crouch! Killed like a dog!</p>
+<p class="who">WADE</p>
+<p class="ln">Wait… Crouch who terrorized Eaglepath County some years ago? He was your father?</p>
+<p class="who">GIUSTIZIA</p>
+<p class="ln">One of the most fearsome men in the country! We were always together… Everything I do is for him!</p>
+<p class="who">WADE</p>
+<p class="par">(trying to remember)</p>
+<p class="ln">Crouch’s son… But…</p>
+<p class="par">(beat)</p>
+<p class="ln"><span class="hl">Your name is John, right?</span></p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(really surprised)</p>
+<p class="ln">How… How do you know?</p>
+<p class="who">WADE</p>
+<p class="ln">That day you fled from your father’s hideout, didn’t you? You ran away…</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(incredulous, then louder and louder)</p>
+<p class="ln">You were there too… You were with him, weren’t you?! You were there with him?! You saw him die?!</p>
+<p class="who">WADE</p>
+<p class="ln">Your father was worth a lot of money… alive or dead. That’s all that matters to a bounty hunter.</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(threatening)</p>
+<p class="ln">Then, before I get to Farr I’ll have fun with your corpse!</p>
+</div>
+  <p class="phase">Phase 5 · The duel that must not kill (gameplay GS_MIS09_INGAME_2)</p>
+  <p><b>Mechanic.</b> The same duel, with a different outcome. Drake wants Giustizia alive, so winning must not kill him.</p>
+  <ul>
+    <li><b>[SFX_unarm]</b> A bullet hits Giustizia’s gun.</li>
+    <li><b>[SFX_skinbullet]</b> Bullets go into his legs.</li>
+    <li><b>[Giustizia, pain cry]</b> A scream of pain, not of death, followed by moans: the player hears that Giustizia is down, but alive.</li>
+    <li><b>Sound as outcome.</b> In a game with no images, sound is the only way to tell the player “you spared him”. Every duel so far has ended with a death scream; this one ends with pain.</li>
+  </ul>
+  <p class="phase">Phase 6 · Cutscene GS_MIS09_SSC04</p>
+  <p><b>Context.</b> Giustizia lies in front of Wade, disarmed and shot in the legs. He is in pain, and he still laughs.</p>
+<div class="screenplay">
+<p class="slug">OUTDOOR – MAP_SPRING</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(in pain)</p>
+<p class="ln">Why… Why didn’t you kill me?</p>
+<p class="who">WADE</p>
+<p class="ln">Because you, unlike that son of a bitch father of yours, are worth more alive.</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(in pain, laughing)</p>
+<p class="ln">I’ve done a lot worse…</p>
+<p class="who">WADE</p>
+<p class="ln">You only failed against us.</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(in pain, laughing)</p>
+<p class="ln">But I led my men to every pleasure… to every happiness… The last one was a ranch on the road to Fairspring… Ahhh…</p>
+<p class="who">WADE</p>
+<p class="par">(caught by surprise)</p>
+<p class="ln">The Toof’s… ranch?</p>
+<p class="who">GIUSTIZIA</p>
+<p class="par">(in pain, laughing)</p>
+<p class="ln">Yes… You know it…? It was wonderful… Before this…</p>
+<p class="sfx">SFX_footstep</p>
+<p class="act">Wade takes two steps toward him. From here on, the voices are much closer.</p>
+<p class="who">GIUSTIZIA</p>
+<p class="ln">Yes, wonderful!</p>
+<p class="who">WADE</p>
+<p class="par">(in a fury)</p>
+<p class="ln">You know, John, Drake didn’t kill your father.</p>
+<p class="who">GIUSTIZIA</p>
+<p class="ln">Then who…</p>
+<p class="who">WADE</p>
+<p class="ln">I killed him.</p>
+<p class="sfx">SFX_gunshoot</p>
+<p class="act">Wade shoots Giustizia in the head, emptying the magazine. Giustizia dies without a sound.</p>
+</div>
+  <div class="notes"><b>Notes</b><i>Setup and payoff:</i> in Chapter 1 the name is only a sound, a shout, a horse riding away and Crouch’s last word, easy to miss. Fifteen years later it comes back as Wade’s memory, and turns a villain into the boy who ran away. <i>The same mechanic, a different meaning:</i> the player’s skill spares Giustizia; Wade’s rage kills him anyway. Chapter 4 opens with Drake shouting: “You shouldn’t have killed him, Wade!”</div>
+</article>
+</body>
+</html>
